@@ -22,7 +22,7 @@ public class QrCodeTrackManager : MonoBehaviour
                 Debug.Log("Lets spawn an object");
                 Instantiate(skeleton, this.transform);
                 teachObj.SetObjectInitiate();
-                isThereSpawnedObject = true;
+                isThereSpawnedObject = true;    
             }
         }
     }

@@ -7,16 +7,15 @@ public class TeachManager : MonoBehaviour
 {
     private GameObject organOrBoneParentObject;
    // private SelectedType selected;
-    private TMP_Text selectedText;
-    private TMP_Text userFeedbackText;
-    private TMP_Text correctionText;
+   // private TMP_Text selectedText;
+   // private TMP_Text userFeedbackText;
+   // private TMP_Text correctionText;
     private GameObject randomSelectedObject;
     private GameObject[] objects;
-    public static OrganAndBoneTeach instance;
+    public static TeachManager instance;
     [SerializeField] private ObjectInitiate objectInitiate;
 
     private bool teachIsOn;
-
 
     public void SetObjectInitiate()
     {
@@ -34,10 +33,10 @@ public class TeachManager : MonoBehaviour
         return teachIsOn;
     }
 
-    public void SetSelectedText(TMP_Text text)
+    /*public void SetSelectedText(TMP_Text text)
     {
         selectedText = text;
-    }
+    }*/
 
     public void OnRandomBoneClick()
     {
@@ -70,9 +69,9 @@ public class TeachManager : MonoBehaviour
         return UiInstance.instance.randomBoneField.text;
     }
 
-    public void UserSelectBone(string boneName)
+    /*public void UserSelectBone(string boneName)
     {
-        userFeedbackText.text = boneName;
+        UiInstance.instance..text = boneName;
         if (boneName.Equals(selectedText.text))
         {
             correctionText.text = "Correct!";
@@ -81,7 +80,7 @@ public class TeachManager : MonoBehaviour
         {
             correctionText.text = "Wrong!";
         }
-    }
+    }*/
 
 }
 

@@ -11,11 +11,12 @@ public class ObjectInitiate : MonoBehaviour
 {
     [SerializeField] private GameObject handAndGrabPrefab;
     [SerializeField] private GameObject pokeInteractionPrefab;
-    [SerializeField] private TMP_Text feedbackText;
+   // [SerializeField] private TMP_Text feedbackText;
     [SerializeField] private Color highlightColor = Color.yellow;
     [SerializeField] private Canvas canvas;
     [SerializeField] private TeachManager teachObj;
-    
+    private BoneObjectController testBoneController;
+    private List<BoneObjectController> boneControllers = new List<BoneObjectController>();
     private List<string> objectNamesList = new List<string>();
 
     private void Awake() {
@@ -61,6 +62,7 @@ public class ObjectInitiate : MonoBehaviour
             {
                 Debug.Log($"Bone found: {bone.name}");
                 BoneObjectController boneController = bone.GetComponent<BoneObjectController>();
+                boneControllers.Add(boneController);
                 if (boneController == null)
                 {
                     Debug.LogError($"Bone '{bone.name}' needs a BoneObjectController component.", bone);
@@ -101,10 +103,13 @@ public class ObjectInitiate : MonoBehaviour
                             if (bone.name.Equals(teachObj.GetRandomBoneName()))
                             {
                                 UiInstance.instance.successField.text = "HellYeah";
+                                boneController.SetColor(Color.green);
                             }
                             else
                             {
                                 UiInstance.instance.successField.text = "HellNah";
+                                boneController.SetColor(Color.red);
+                                testBoneController.SetColor(Color.yellow);
                             }
                         }
 
@@ -140,7 +145,12 @@ public class ObjectInitiate : MonoBehaviour
         }*/
 
         Debug.Log("Getting random name: " + GetRandomObjectName());
-        teachObj.OnRandomBoneClick();
+      //  teachObj.OnRandomBoneClick();
+    }
+
+    public void SetRandomBoneController(BoneObjectController controller)
+    {
+        testBoneController = controller;
     }
 
     public string GetRandomObjectName()
@@ -151,9 +161,20 @@ public class ObjectInitiate : MonoBehaviour
             return null;
         }
        // int randI = Random.Range(0,objectNamesList.Count);
-        Debug.Log("Random bone given: "+ objectNamesList[0]);
-        return objectNamesList[0];
-    }
+        //Debug.Log("Random bone given: "+ objectNamesList[0]);
+        //return "Right Tibia";
+        string randomBoneName = objectNamesList.OrderBy(x => Random.value).FirstOrDefault();
+        boneControllers.ForEach(controller =>
+        {
+            if (controller.gameObject.name.Equals(randomBoneName))
+            {
+                testBoneController = controller;
+                Debug.Log("Random bone controller set: " + testBoneController.gameObject.name);
+                Debug.Log("contoller gameobject name: " + controller.gameObject.name);
+            }
+        });
+        return randomBoneName;
+    }   
 
 
 

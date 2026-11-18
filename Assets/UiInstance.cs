@@ -15,4 +15,5 @@ public class UiInstance : MonoBehaviour
     public TMPro.TMP_Text userSelectedField;
     public TMPro.TMP_Text successField;
     public Vector3 selectedObjectCurrentPosition;
+    public BoneObjectController testBoneController;
 }
