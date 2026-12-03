@@ -5,27 +5,27 @@ using System.Linq;
 
 public class TeachManager : MonoBehaviour
 {
-    private GameObject organOrBoneParentObject;
-   // private SelectedType selected;
-   // private TMP_Text selectedText;
-   // private TMP_Text userFeedbackText;
-   // private TMP_Text correctionText;
-    private GameObject randomSelectedObject;
-    private GameObject[] objects;
-    public static TeachManager instance;
-    [SerializeField] private ObjectInitiate objectInitiate;
+   // public static TeachManager instance;
+    [SerializeField] private ObjectManager objectManager;
 
-    private bool teachIsOn;
+    private bool teachIsOn = false;
 
-    public void SetObjectInitiate()
+
+    public void SetObjectManager()
     {
-        objectInitiate = GameObject.Find("overview-skeleton(Clone)").GetComponent<ObjectInitiate>();
-        Debug.Log("Object initiate set in teach obj: " + objectInitiate);     
+        objectManager = GameObject.Find("overview-skeleton(Clone)").GetComponent<ObjectManager>();
+        Debug.Log("Object initiate set in teach obj: " + objectManager);     
     }
 
-    public ObjectInitiate GetObjectInitiate()
+    public void SetObjectManager(GameObject go)
     {
-        return objectInitiate;
+        objectManager = go.GetComponent<ObjectManager>();
+        Debug.Log("Object initiate set in teach obj: " + objectManager);
+    }
+
+    public ObjectManager GetObjectManager()
+    {
+        return objectManager;
     }
 
     public bool IsTeachOn()
@@ -33,20 +33,16 @@ public class TeachManager : MonoBehaviour
         return teachIsOn;
     }
 
-    /*public void SetSelectedText(TMP_Text text)
-    {
-        selectedText = text;
-    }*/
 
     public void OnRandomBoneClick()
     {
-        Debug.Log("Object Initiate reference: " + objectInitiate);
-        if (objectInitiate == null)
+        Debug.Log("Object Initiate reference: " + objectManager);
+        if (objectManager == null)
         {
             Debug.LogError("ObjectInitiate reference is null. Please ensure it is assigned in the Inspector.");
             return;
         }
-        string randomObjectname = objectInitiate.GetRandomObjectName();
+        string randomObjectname = objectManager.GetRandomObjectName();
         Debug.Log("Random? " + randomObjectname);
         if(randomObjectname == null)
         {
@@ -59,9 +55,18 @@ public class TeachManager : MonoBehaviour
             return;
         }
         Debug.Log("Random object name added: " + randomObjectname);
-        //selectedText.text = randomObjectname;
         UiInstance.instance.randomBoneField.text = randomObjectname;
+        Debug.Log("Is Teach On? " + teachIsOn);
+        UiInstance.instance.startRestartBtnTextField.text = "Restart";
+        UiInstance.instance.exitButton.gameObject.SetActive(true);
         teachIsOn = true;
+        
+    }
+
+    public void ExitFromTeachFeature()
+    {
+        teachIsOn = false;
+        UiInstance.instance.startRestartBtnTextField.text = "Start";
     }
 
     public string GetRandomBoneName()
@@ -69,57 +74,12 @@ public class TeachManager : MonoBehaviour
         return UiInstance.instance.randomBoneField.text;
     }
 
-    /*public void UserSelectBone(string boneName)
+    public void ExitTeachMode()
     {
-        UiInstance.instance..text = boneName;
-        if (boneName.Equals(selectedText.text))
-        {
-            correctionText.text = "Correct!";
-        }
-        else
-        {
-            correctionText.text = "Wrong!";
-        }
-    }*/
-
+        teachIsOn = false;
+        UiInstance.instance.startRestartBtnTextField.text = "Start";
+        UiInstance.instance.randomBoneField.text = "";
+        UiInstance.instance.userSelectedField.text = "";
+        UiInstance.instance.exitButton.gameObject.SetActive(false);
+    }
 }
-
-    /*private void SetParentObject()
-    {
-        organOrBoneParentObject = GameObject.Find(selectedText.text);
-    }
-
-
-    private void SelectRandomObjToLearn()
-    { 
-        objectInitiate.GetRandomObjectName();
-    }
-
-    public void SetSelectedObjectType(SelectedType selectedType)
-    {
-        selected = selectedType;
-        selectedText.text = SelectedTypeAsString(selected);
-    }
-
-    private string SelectedTypeAsString(SelectedType selectedType)
-    {
-        switch (selectedType)
-        {
-            case SelectedType.SKELETON:
-                return "Skeleton";
-            case SelectedType.ARM:
-                return "Arm";
-            case SelectedType.HAND:
-                return "Hand";
-            case SelectedType.LEG:
-                return "Leg";
-            default:
-                return "Unknown";
-        }
-    } 
-}
-
-public enum SelectedType
-{
-    SKELETON, LEG, HAND, ARM, 
-}*/

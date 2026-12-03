@@ -8,6 +8,7 @@ public class UiInstance : MonoBehaviour
     void Awake()
     {
         instance = this;
+        startRestartBtnTextField.text = "Start";
     }
 
     public TMPro.TMP_Text nameField;
@@ -15,5 +16,7 @@ public class UiInstance : MonoBehaviour
     public TMPro.TMP_Text userSelectedField;
     public TMPro.TMP_Text successField;
     public Vector3 selectedObjectCurrentPosition;
-    public BoneObjectController testBoneController;
+    public BoneController testBoneController;
+    public TMPro.TMP_Text startRestartBtnTextField;
+    public UnityEngine.UI.Button exitButton;
 }

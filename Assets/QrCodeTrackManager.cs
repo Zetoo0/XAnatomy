@@ -7,7 +7,6 @@ public class QrCodeTrackManager : MonoBehaviour
 {
 
     [SerializeField] GameObject skeleton;
-    [SerializeField] GameObject[] arrayOfSpawnableObject;
     [SerializeField] TeachManager teachObj;
     public string spawnObjectName;
     private bool isThereSpawnedObject = false;
@@ -20,8 +19,9 @@ public class QrCodeTrackManager : MonoBehaviour
             if (!isThereSpawnedObject)
             {
                 Debug.Log("Lets spawn an object");
-                Instantiate(skeleton, this.transform);
-                teachObj.SetObjectInitiate();
+                GameObject go = Instantiate(skeleton, this.transform);
+               // teachObj.SetObjectManager();
+                teachObj.SetObjectManager(go);
                 isThereSpawnedObject = true;    
             }
         }

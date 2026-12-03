@@ -7,7 +7,7 @@ using Oculus.Interaction.HandGrab;
 using TMPro;
 using System.Linq;
 
-public class ObjectInitiate : MonoBehaviour
+public class ObjectManager : MonoBehaviour
 {
     [SerializeField] private GameObject handAndGrabPrefab;
     [SerializeField] private GameObject pokeInteractionPrefab;
@@ -15,14 +15,14 @@ public class ObjectInitiate : MonoBehaviour
     [SerializeField] private Color highlightColor = Color.yellow;
     [SerializeField] private Canvas canvas;
     [SerializeField] private TeachManager teachObj;
-    private BoneObjectController testBoneController;
-    private List<BoneObjectController> boneControllers = new List<BoneObjectController>();
+    private BoneController testBoneController;
+    private List<BoneController> boneControllers = new List<BoneController>();
     private List<string> objectNamesList = new List<string>();
 
     private void Awake() {
         teachObj = GameObject.Find("TeachObj").GetComponent<TeachManager>();
        // teachObj.SetObjectInitiate(this);
-        Debug.Log("Object initiate in teach obj: " + teachObj.GetObjectInitiate());
+        Debug.Log("Object initiate in teach obj: " + teachObj.GetObjectManager());
     }
 
     void Start()
@@ -61,7 +61,7 @@ public class ObjectInitiate : MonoBehaviour
             foreach(Transform bone in child)
             {
                 Debug.Log($"Bone found: {bone.name}");
-                BoneObjectController boneController = bone.GetComponent<BoneObjectController>();
+                BoneController boneController = bone.GetComponent<BoneController>();
                 boneControllers.Add(boneController);
                 if (boneController == null)
                 {
@@ -96,6 +96,7 @@ public class ObjectInitiate : MonoBehaviour
                     {
                         boneController.SetColor(highlightColor);
                         UiInstance.instance.nameField.text = $"{bone.name}";
+                        boneController.Show(bone.name);
                         if (teachObj.IsTeachOn())
                         {
                             Debug.Log($"Teach is on. User selected bone: {bone.name}. Random bone to find: {teachObj.GetRandomBoneName()}");
@@ -126,6 +127,7 @@ public class ObjectInitiate : MonoBehaviour
                         boneController.SetObjectUnselectedPosition(boneController.transform.position);
                         boneController.ChangeObjectGrabAndNotInPlace(true);//we set it to true
                         boneController.CheckIfChangedPosIsNearEnough();
+                        boneController.Hide();
                     }
                 };
                 Debug.Log($"Bone '{bone.name}' initialized with HandGrabInteractable.");
@@ -138,17 +140,9 @@ public class ObjectInitiate : MonoBehaviour
             Debug.Log("Finished initializing bones for child: " + child.name + ". Total bones found: " + objectNamesList.Count);
             Debug.Log("List of bone names: " + string.Join(", ", objectNamesList));
         }
-
-        /*foreach (Transform bone in transform)
-        {
-
-        }*/
-
-        Debug.Log("Getting random name: " + GetRandomObjectName());
-      //  teachObj.OnRandomBoneClick();
     }
 
-    public void SetRandomBoneController(BoneObjectController controller)
+    public void SetRandomBoneController(BoneController controller)
     {
         testBoneController = controller;
     }
