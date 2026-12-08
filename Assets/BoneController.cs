@@ -10,6 +10,7 @@ public class BoneController : MonoBehaviour
 
     private MaterialPropertyBlock boneMaterialPropertyBlock;
     private UnityEngine.Vector3 objectBasePosition;
+    private UnityEngine.Quaternion objectBaseRotation;
     private UnityEngine.Vector3 objectUnselectedPosition;
     private bool objectGrabbedAndNotInPlace = false;
     [SerializeField] LineRenderer lineRenderer;
@@ -22,23 +23,12 @@ public class BoneController : MonoBehaviour
     {
         this.boneMaterialPropertyBlock = new MaterialPropertyBlock();
         this.objectBasePosition = this.transform.position;
-       // CreateLine();
         CreateLabel();
     } 
 
     public void SetBoneRenderer(Renderer renderer)
     {
         this.boneRenderer = renderer;
-    }
-
-    void Update()
-    {
-        /*if(this.objectGrabbedAndNotInPlace && UnityEngine.Vector3.Distance(objectUnselectedPosition, objectBasePosition) <= 0.1f)
-        {
-            Debug.Log("Its pretty near lets set it back to the original position");
-            this.transform.position = this.objectBasePosition;    
-            this.ChangeObjectGrabAndNotInPlace(false); 
-        }*/
     }
 
     public void SetColor(Color color)
@@ -52,6 +42,7 @@ public class BoneController : MonoBehaviour
     public void SetObjectUnselectedPosition(UnityEngine.Vector3 newPos)
     {
         this.objectUnselectedPosition = newPos;
+
     }
 
     public void ChangeObjectGrabAndNotInPlace(bool b)
@@ -64,9 +55,10 @@ public class BoneController : MonoBehaviour
         return this.objectGrabbedAndNotInPlace;
     }
 
-    public void SetObjectBasePosition(UnityEngine.Vector3 pos)
+    public void SetObjectBasePosition(UnityEngine.Vector3 pos, UnityEngine.Quaternion rot)
     {
-        objectBasePosition = pos;
+        this.objectBasePosition = pos;
+        this.objectBaseRotation = rot;
     }
 
     public UnityEngine.Vector3 GetObjectBasePosition()
@@ -74,12 +66,18 @@ public class BoneController : MonoBehaviour
         return this.objectBasePosition;
     }
 
+    public UnityEngine.Quaternion GetObjectBaseRotation()
+    {
+        return this.objectBaseRotation;
+    }
+
     public void CheckIfChangedPosIsNearEnough()
     {
         if(this.objectGrabbedAndNotInPlace && UnityEngine.Vector3.Distance(this.objectUnselectedPosition, this.objectBasePosition) < 0.1f)
         {
             Debug.Log("Its pretty near lets set it back to the original position");
-            this.transform.position = this.objectBasePosition;    
+            this.transform.position = this.objectBasePosition;   
+            this.transform.rotation = this.objectBaseRotation; 
             this.ChangeObjectGrabAndNotInPlace(false);
         }
     }
@@ -89,12 +87,12 @@ public class BoneController : MonoBehaviour
         var lineObj = new GameObject("LLine");
         lineObj.transform.SetParent(transform, false);
 
-        lineRenderer = lineObj.AddComponent<LineRenderer>();
-        lineRenderer.positionCount = 2;
-        lineRenderer.useWorldSpace = true;
-        lineRenderer.startWidth = 0.1f;
-        lineRenderer.startColor = Color.white;
-        lineRenderer.endColor = Color.white;
+        this.lineRenderer = lineObj.AddComponent<LineRenderer>();
+        this.lineRenderer.positionCount = 2;
+        this.lineRenderer.useWorldSpace = true;
+        this.lineRenderer.startWidth = 0.1f;
+        this.lineRenderer.startColor = Color.white;
+        this.lineRenderer.endColor = Color.white;
     }
 
     public void UpdateLine()
@@ -105,8 +103,8 @@ public class BoneController : MonoBehaviour
         //lineRenderer.SetPosition(0,start);
         //lineRenderer.SetPosition(1,end);
 
-        label.transform.position = end + Camera.main.transform.right * 0.1f;
-        label.transform.rotation = Quaternion.LookRotation(label.transform.position - Camera.main.transform.position, Camera.main.transform.up);
+        this.label.transform.position = end + Camera.main.transform.right * 0.1f;
+        this.label.transform.rotation = Quaternion.LookRotation(this.label.transform.position - Camera.main.transform.position, Camera.main.transform.up);
     }
 
     public void CreateLabel()
@@ -114,12 +112,12 @@ public class BoneController : MonoBehaviour
         var go = new GameObject("LabelText");
         go.transform.SetParent(transform, false);
 
-        label = go.AddComponent<TextMeshPro>();  // world-space TMP
-        label.fontSize = 0.1f;          // TMP world-space léptékhez igazítva
-        label.alignment = TextAlignmentOptions.Left;
-        label.color = Color.white;
-        label.rectTransform.sizeDelta = new UnityEngine.Vector2(0.1f, 0.1f);
-        label.transform.localScale = UnityEngine.Vector3.one * 0.1f;
+        this.label = go.AddComponent<TextMeshPro>();  // world-space TMP
+        this.label.fontSize = 0.1f;          // TMP world-space léptékhez igazítva
+        this.label.alignment = TextAlignmentOptions.Left;
+        this.label.color = Color.white;
+        this.label.rectTransform.sizeDelta = new UnityEngine.Vector2(0.1f, 0.1f);
+        this.label.transform.localScale = UnityEngine.Vector3.one * 0.1f;
     }
 
     void LateUpdate()
@@ -146,7 +144,7 @@ public class BoneController : MonoBehaviour
     public void SetVisible(bool vis)
     {
        // lineRenderer.enabled = vis;
-        label.enabled = vis;
+        this.label.enabled = vis;
     }
 
 }

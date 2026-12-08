@@ -11,9 +11,11 @@ public class UiInstance : MonoBehaviour
         startRestartBtnTextField.text = "Start";
     }
 
-    public TMPro.TMP_Text nameField;
+   // public TMPro.TMP_Text nameField;
     public TMPro.TMP_Text randomBoneField;
+    public TMPro.TMP_Text randomBoneFieldLabel;
     public TMPro.TMP_Text userSelectedField;
+    public TMPro.TMP_Text userSelectedFieldLabel;
     public TMPro.TMP_Text successField;
     public Vector3 selectedObjectCurrentPosition;
     public BoneController testBoneController;

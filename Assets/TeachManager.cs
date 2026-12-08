@@ -55,18 +55,23 @@ public class TeachManager : MonoBehaviour
             return;
         }
         Debug.Log("Random object name added: " + randomObjectname);
-        UiInstance.instance.randomBoneField.text = randomObjectname;
-        Debug.Log("Is Teach On? " + teachIsOn);
+
         UiInstance.instance.startRestartBtnTextField.text = "Restart";
         UiInstance.instance.exitButton.gameObject.SetActive(true);
-        teachIsOn = true;
-        
-    }
+        UiInstance.instance.randomBoneField.gameObject.SetActive(true);
+        UiInstance.instance.userSelectedField.gameObject.SetActive(true);
+        UiInstance.instance.successField.gameObject.SetActive(true);
+        UiInstance.instance.randomBoneFieldLabel.gameObject.SetActive(true);
+        UiInstance.instance.userSelectedFieldLabel.gameObject.SetActive(true);
 
-    public void ExitFromTeachFeature()
-    {
-        teachIsOn = false;
-        UiInstance.instance.startRestartBtnTextField.text = "Start";
+        UiInstance.instance.randomBoneField.text = randomObjectname;
+        Debug.Log("Is Teach On? " + teachIsOn);
+
+        teachIsOn = true;
+        objectManager.SetBonesToInitialPosition();
+
+        UiInstance.instance.startRestartBtnTextField.text = "Restart";
+        
     }
 
     public string GetRandomBoneName()
@@ -76,10 +81,14 @@ public class TeachManager : MonoBehaviour
 
     public void ExitTeachMode()
     {
+        objectManager.SetBonesToInitialPosition();
         teachIsOn = false;
         UiInstance.instance.startRestartBtnTextField.text = "Start";
-        UiInstance.instance.randomBoneField.text = "";
-        UiInstance.instance.userSelectedField.text = "";
+        UiInstance.instance.randomBoneField.gameObject.SetActive(false);
+        UiInstance.instance.userSelectedField.gameObject.SetActive(false);
+        UiInstance.instance.successField.gameObject.SetActive(false);
+        UiInstance.instance.randomBoneFieldLabel.gameObject.SetActive(false);
+        UiInstance.instance.userSelectedFieldLabel.gameObject.SetActive(false);
         UiInstance.instance.exitButton.gameObject.SetActive(false);
     }
 }

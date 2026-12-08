@@ -19,6 +19,8 @@ public class ObjectManager : MonoBehaviour
     private List<BoneController> boneControllers = new List<BoneController>();
     private List<string> objectNamesList = new List<string>();
 
+    private Vector3 initialPosition;
+
     private void Awake() {
         teachObj = GameObject.Find("TeachObj").GetComponent<TeachManager>();
        // teachObj.SetObjectInitiate(this);
@@ -69,6 +71,7 @@ public class ObjectManager : MonoBehaviour
                     continue;
                 }
                 boneController.SetBoneRenderer(bone.GetComponent<Renderer>());
+                boneController.SetObjectBasePosition(bone.position, bone.rotation);
                 CorrectName(bone);
                 Rigidbody rb = bone.GetComponent<Rigidbody>();
                 if (rb == null)
@@ -95,7 +98,7 @@ public class ObjectManager : MonoBehaviour
                     if (args.Type == PointerEventType.Select)
                     {
                         boneController.SetColor(highlightColor);
-                        UiInstance.instance.nameField.text = $"{bone.name}";
+                       // UiInstance.instance.nameField.text = $"{bone.name}";
                         boneController.Show(bone.name);
                         if (teachObj.IsTeachOn())
                         {
@@ -103,12 +106,12 @@ public class ObjectManager : MonoBehaviour
                             UiInstance.instance.userSelectedField.text = bone.name;
                             if (bone.name.Equals(teachObj.GetRandomBoneName()))
                             {
-                                UiInstance.instance.successField.text = "HellYeah";
+                                UiInstance.instance.successField.text = "Success";
                                 boneController.SetColor(Color.green);
                             }
                             else
                             {
-                                UiInstance.instance.successField.text = "HellNah";
+                                UiInstance.instance.successField.text = "Try Again";
                                 boneController.SetColor(Color.red);
                                 testBoneController.SetColor(Color.yellow);
                             }
@@ -122,7 +125,7 @@ public class ObjectManager : MonoBehaviour
                     else if (args.Type == PointerEventType.Unselect)
                     {
                         Debug.Log($"Bone '{bone.name}' was released.", bone);
-                        UiInstance.instance.nameField.text = "";
+                      //  UiInstance.instance.nameField.text = "";
                         boneController.SetColor(Color.white);
                         boneController.SetObjectUnselectedPosition(boneController.transform.position);
                         boneController.ChangeObjectGrabAndNotInPlace(true);//we set it to true
@@ -168,7 +171,20 @@ public class ObjectManager : MonoBehaviour
             }
         });
         return randomBoneName;
-    }   
+    }
+
+    public void SetBonesToInitialPosition()
+    {
+        foreach (var controller in boneControllers)
+        {
+            if(controller != null && controller.GetObjectBasePosition() != controller.transform.position)
+            {
+                controller.transform.position = controller.GetObjectBasePosition();
+                controller.transform.rotation = controller.GetObjectBaseRotation();
+                controller.ChangeObjectGrabAndNotInPlace(false);
+            }
+        }
+    }
 
 
 
